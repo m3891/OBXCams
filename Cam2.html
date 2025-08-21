@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Outer Banks Live Cams</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+    .cam {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: black;
+    }
+    .cam video, 
+    .cam iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+    }
+    .label {
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      font-size: 14px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  const CAMS = [
+    { name: "Outer Banks Blue Beach (Kill Devil Hills)", type: "youtube", youtubeId: "ZGXUi-5aJXM" },
+    { name: "Avon Pier", type: "hls", hlsUrl: "https://5b17d0ba29814.streamlock.net:9443/live/avon.stream/playlist.m3u8" },
+    { name: "Hatteras", type: "hls", hlsUrl: "https://5b17d0ba29814.streamlock.net:9443/live/hatteras1.stream/playlist.m3u8" },
+    { name: "Rodanthe", type: "hls", hlsUrl: "https://5b17d0ba29814.streamlock.net:9443/live/rodanthe.stream/playlist.m3u8" },
+    { name: "Rodanthe Pier", type: "hls", hlsUrl: "https://stream-ue1-delta.dropcam.com/nexus_aac/1f488a2b0f024a969b4eb67a71ff292c/playlist.m3u8?public=EnTDazh3Uj"},
+    { name: "Oregon Inlet", type: "hls", hlsUrl: "https://58bdb48e25cf1.streamlock.net:19350/live/vcnc014.stream/playlist.m3u8"},
+    { name: "Ocracoke (RTW)", type: "hls", hlsUrl: "https://5a5f765a4fcc2.streamlock.net:1936/live/ocracoke.stream/playlist.m3u8"},
+    { name: "Ocracoke (Silver Harbor)", type: "hls", hlsUrl: "https://stream-uc2-charlie.dropcam.com/nexus_aac/7213f4489a664c8983d47b18817f699a/playlist.m3u8?public=FN8NRGQLya"},
+    { name: "Ocracoke (Teach's Hole)", type: "hls", hlsUrl: "https://stream-uc2-bravo.dropcam.com/nexus_aac/27eb74c4764c49639e7e046440b2636c/playlist.m3u8?public=qhMRtltdvK"}
+  ];
+
+  CAMS.forEach(cam => {
+    const div = document.createElement('div');
+    div.className = 'cam';
+
+    if (cam.type === 'youtube') {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${cam.youtubeId}?autoplay=1&mute=1`;
+      iframe.allow = "autoplay; encrypted-media";
+      iframe.allowFullscreen = true;
+      div.appendChild(iframe);
+    } else if (cam.type === 'hls') {
+      const video = document.createElement('video');
+      video.autoplay = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.controls = false;
+
+      if (Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(cam.hlsUrl);
+        hls.attachMedia(video);
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = cam.hlsUrl;
+      }
+
+      div.appendChild(video);
+    }
+
+    const label = document.createElement('div');
+    label.className = 'label';
+    label.textContent = cam.name;
+    div.appendChild(label);
+
+    document.body.appendChild(div);
+  });
+</script>
+
+</body>
+</html>
